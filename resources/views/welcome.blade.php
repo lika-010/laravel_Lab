@@ -3,59 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Student Management System</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-100">
-    <div class="min-h-screen flex flex-col items-center justify-center p-4">
-    <!-- logo -->
-    <div class="text-center mb-8">
-    <img src="{{ asset('images/logo.png') }}" 
-        alt="Laravel Logo" 
-        style="width:40px; height:40px;"
-        class="mx-auto">
-    <h1 class="text-4xl font-bold mt-4">Laravel</h1>
-    </div>
-    <!-- Your information -->
-    <div class="bg-white text-center p-6 rounded-lg shadow-md mb-6 w-full max-w-2xl">
-    <h2 class="text-2xl font-semibold mb-4">Your Name: Lika</h2>
-    <h2 class="text-2xl font-semibold mb-4">Class: M1</h2>
-    </div>
-    <!-- Documentation selection -->
-    <div class="bg-white p-6 rounded-lg shadow-md mb-6 w-full max-w-2xl">
-    <h2 class="text-2xl font-semibold mb-4">Documentation</h2>
-    <p class="text-gray-700">
-    Laravel has wonderful documentation covering every
-    aspect of the framework. Whether you are a newcomer or have prior
-    experience with Laravel, we recommend reading our documentation from
-    beginning to end.
-    </p>
-    </div>
-    <!-- Laracasts section -->
-    <div class="bg-white p-6 rounded-lg shadow-md mb-6 w-full max-w-2xl">
-    <h2 class="text-2xl font-semibold mb-4">Laracasts</h2>
-    <p class="text-gray-700">
-    Laracasts offers thousands of video tutorials on
-    Laravel, PHP, and JavaScript development. Check them out, see for
-    yourself, and massively level up your development skills in the process.
-    </p>
-    </div>
-    <!-- Laravel News section -->
-    <div class="bg-white p-6 rounded-lg shadow-md mb-6 w-full max-w-2xl">
-    <h2 class="text-2xl font-semibold mb-4">Laravel News</h2>
-    <p class="text-gray-700">
-    Stay up to date with the latest Laravel news and updates. We regularly
-    share information about new features, releases, and community events.
-    </p>
-    </div>
-    <!-- Vibrant Ecosystem  section -->
-    <div class="bg-white p-6 rounded-lg shadow-md mb-6 w-full max-w-2xl">
-    <h2 class="text-2xl font-semibold mb-4">Vibrant Ecosystem</h2>
-    <p class="text-gray-700">Laravel's robust library of first-party tools and
-    libraries, such as Forge, Vapor, Nova, Envoyer, and Herd help you take
-    your projects to the next level. Pair them with powerful open-source
-    libraries like Cashier, Dusk, Echo, Horizon, Sanctum, Telescope, and more.
-    </p>
-    </div>
+
+<body class="bg-gray-100 font-sans text-gray-900">
+    <header class="border-b border-gray-200 bg-white">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+            <a href="/" class="text-2xl font-bold text-primary">
+                SMS
+            </a>
+
+            <div class="flex items-center gap-3">
+                @auth
+                    <a href="{{ route('dashboard') }}"
+                       class="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-secondary">
+                        Dashboard
+                    </a>
+                @else
+                    <a href="{{ route('login') }}"
+                       class="rounded-full border border-primary px-5 py-2 text-sm font-semibold text-primary hover:bg-primary hover:text-white">
+                        Login
+                    </a>
+
+                    <a href="{{ route('register') }}"
+                       class="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-secondary">
+                        Register
+                    </a>
+                @endauth
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center">
+            <div>
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-secondary">
+                    Laravel Practice Project
+                </p>
+
+                <h1 class="text-4xl font-bold leading-tight text-primary md:text-5xl">
+                    Student Management System
+                </h1>
+
+                <p class="mt-5 text-lg text-gray-600">
+                    Manage students, genders, dashboard data, and authentication in one Laravel application.
+                </p>
+
+                <div class="mt-8 flex gap-3">
+                    <a href="{{ route('register') }}"
+                       class="rounded-full bg-primary px-6 py-3 font-semibold text-white hover:bg-secondary">
+                        Get Started
+                    </a>
+
+                    <a href="{{ route('login') }}"
+                       class="rounded-full border border-gray-300 px-6 py-3 font-semibold text-gray-700 hover:bg-white">
+                        Sign In
+                    </a>
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                <div class="grid gap-4">
+                    <div class="rounded-xl bg-gray-50 p-5">
+                        <h3 class="font-semibold text-primary">Protected Dashboard</h3>
+                        <p class="mt-1 text-sm text-gray-500">Only authenticated users can access SMS pages.</p>
+                    </div>
+
+                    <div class="rounded-xl bg-gray-50 p-5">
+                        <h3 class="font-semibold text-primary">Student CRUD</h3>
+                        <p class="mt-1 text-sm text-gray-500">Create, view, update, and delete student records.</p>
+                    </div>
+
+                    <div class="rounded-xl bg-gray-50 p-5">
+                        <h3 class="font-semibold text-primary">Gender Management</h3>
+                        <p class="mt-1 text-sm text-gray-500">Use Eloquent relationships with student data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

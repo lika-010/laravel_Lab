@@ -1,63 +1,101 @@
+@php
+    $menus = [
+        [
+            'title' => 'Dashboard',
+            'route' => 'dashboard',
+            'icon' => 'fas fa-tachometer-alt',
+        ],
+        [
+            'group' => 'Management',
+            'items' => [
+                [
+                    'title' => 'Students',
+                    'route' => 'students.index',
+                    'icon' => 'fas fa-user-graduate',
+                ],
+                [
+                    'title' => 'Genders',
+                    'route' => 'genders.index',
+                    'icon' => 'fas fa-venus-mars',
+                ],
+            ],
+        ],
+    ];
+@endphp
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title')</title>
-
-    @vite('resources/css/app.css')
+    <title>Student Management System</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-gray-100 font-sans">
+    <div class="flex min-h-screen flex-col md:flex-row">
+        <x-sidebar :menus="$menus" />
 
-<div class="flex min-h-screen">
+        <div class="flex flex-1 flex-col overflow-hidden bg-white">
+            <main class="h-screen flex-1 overflow-y-auto">
+                <header class="mb-6 flex items-center justify-between border-b border-gray-300 p-6">
+                    <button type="button"
+                        onclick="toggleSidebar()"
+                        class="text-xl text-primary transition-colors hover:text-secondary">
+                        <i class="fas fa-bars"></i>
+                    </button>
 
-    <aside class="w-64 bg-white border-r border-gray-200">
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-gray-600">
+                            Welcome, {{ Auth::user()->name }}
+                        </span>
 
-        <div class="p-6 border-b border-gray-200">
-            <h1 class="text-xl font-bold text-primary">
-                SMS Lab
-            </h1>
+                        <a href="{{ route('profile.edit') }}"
+                           class="text-sm font-medium text-primary hover:text-secondary">
+                            Profile
+                        </a>
+
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit"
+                                class="rounded-full bg-red-500 px-4 py-2 text-sm text-white transition hover:bg-red-600">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                </header>
+
+                <div class="px-6">
+                    <div class="mt-1 flex items-center gap-2 text-2xl font-semibold text-gray-800">
+                        @hasSection('parent')
+                            <span>@yield('parent')</span>
+                        @endif
+
+                        @hasSection('page')
+                            <span>></span>
+                            <span class="font-medium text-primary">@yield('page')</span>
+                        @endif
+                    </div>
+
+                    <div class="mt-6 px-6">
+                        @if (session('success'))
+                            <div class="mb-6 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-green-700">
+                                {{ session('success') }}
+                            </div>
+                        @endif
+
+                        @if (session('error'))
+                            <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+                                {{ session('error') }}
+                            </div>
+                        @endif
+
+                        @yield('content')
+                    </div>
+                </div>
+            </main>
         </div>
-
-        <nav class="p-4 space-y-2">
-
-            <a href="{{ route('dashboard') }}"
-               class="block px-4 py-3 rounded-xl
-               {{ request()->routeIs('dashboard') ? 'bg-primary text-white' : 'text-gray-700 hover:bg-gray-100' }}">
-                Dashboard
-            </a>
-
-            <a href="{{ route('students.index') }}"
-               class="block px-4 py-3 rounded-xl
-               {{ request()->routeIs('students.*') ? 'bg-primary text-white' : 'text-gray-700 hover:bg-gray-100' }}">
-                Students
-            </a>
-
-        </nav>
-
-    </aside>
-
-    <div class="flex-1">
-
-        <header class="bg-white border-b border-gray-200 px-8 py-5">
-            <p class="text-sm text-gray-500">
-                @yield('parent')
-            </p>
-
-            <h2 class="text-2xl font-bold text-gray-800">
-                @yield('page')
-            </h2>
-        </header>
-
-        <main class="p-8">
-            @yield('content')
-        </main>
-
     </div>
-
-</div>
-
 </body>
 </html>

@@ -73,7 +73,7 @@
                 </thead>
 
                 <tbody>
-                    @foreach ($recentStudents as $student)
+                    @foreach ($latestStudents as $student)
                         <tr class="border-t border-gray-100 hover:bg-gray-50">
                             <td class="px-6 py-3 text-sm text-gray-700">
                                 {{ $loop->iteration }}

@@ -1,37 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>@yield('title')</title>
-    @vite('resources/css/app.css')
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>Student Management System</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-grey-100">
-    <header class="bg-white border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="{{ route('home') }}" class="text-2xl font-bold text-primary">
-                SMS Lab
-            </a>
 
-            <div class="flex items-center gap-3">
-                <a href="{{ route('dashboard') }}"
-                   class="text-gray-700 hover:text-primary transition">
-                    Dashboard
+<body class="bg-gray-100 font-sans text-gray-900">
+    <div class="flex min-h-screen items-center justify-center px-6 py-12">
+        <div class="w-full max-w-md">
+            <div class="mb-8 text-center">
+                <a href="/" class="text-3xl font-bold text-primary">
+                    SMS
                 </a>
+                <p class="mt-2 text-sm text-gray-500">
+                    Student Management System
+                </p>
+            </div>
 
-                <a href="{{ route('students.index') }}"
-                   class="bg-primary text-white px-5 py-2 rounded-full hover:bg-secondary transition">
-                    Students
-                </a>
+            <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                {{ $slot }}
             </div>
         </div>
-    </header>
-
-    <main>
-        @yield('content')
-    </main>
-
-    
+    </div>
 </body>
 </html>
